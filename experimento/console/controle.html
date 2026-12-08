@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0e1116">
+<title>Pega-Pega · Controle</title>
+<style>
+  :root { --bg:#0e1116; --fg:#f2f2f2; --muted:#e4e8ec; --card:#1a1f27; --accent:#ffcc33; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow:hidden;
+    touch-action:none; -webkit-user-select:none; user-select:none; overscroll-behavior:none; }
+  .tela { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:16px; z-index:10; background:var(--bg); }
+  .card { background:var(--card); border-radius:14px; padding:24px; max-width:420px; width:100%; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  p { color:#9aa3ad; line-height:1.45; margin:8px 0; }
+  input, button { font:inherit; font-size:18px; border-radius:10px; border:0; padding:12px 14px; width:100%; }
+  input { background:#0e1116; color:var(--fg); margin:12px 0; border:1px solid #333; }
+  button { background:var(--accent); color:#111; font-weight:700; }
+  #jogo { position:fixed; inset:0; background:#2a313b; display:flex; flex-direction:column; transition:background .25s; }
+  #jogo.com { background:repeating-linear-gradient(45deg, #c81e23 0 28px, #a5161a 28px 56px) !important; }
+  #topo { display:flex; justify-content:space-between; padding:12px 14px; font-size:14px; background:rgba(0,0,0,.35); gap:8px; }
+  #topo b { font-size:17px; }
+  #status { color:var(--muted); text-align:right; }
+  #area { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; text-shadow:0 2px 6px rgba(0,0,0,.45); text-align:center; }
+  #papel { font-size:40px; font-weight:900; line-height:1.05; padding:0 12px; }
+  #subpapel { font-size:16px; opacity:.9; margin-top:6px; min-height:20px; }
+  #pontos { font-size:48px; font-weight:900; margin-top:22px; line-height:1; }
+  #legenda { font-size:14px; opacity:.85; }
+  #relogio { font-size:28px; font-weight:800; margin-top:10px; min-height:34px; }
+  #dicaArea { position:absolute; bottom:10px; font-size:13px; opacity:.75; padding:0 12px; }
+  #manche { position:fixed; width:130px; height:130px; border-radius:50%; border:3px solid rgba(255,255,255,.55);
+    display:none; z-index:6; pointer-events:none; transform:translate(-50%,-50%); }
+  #manche i { position:absolute; width:54px; height:54px; border-radius:50%; background:rgba(255,255,255,.75);
+    left:50%; top:50%; transform:translate(-50%,-50%); }
+  #rodape { display:flex; gap:10px; padding:10px 14px 18px; background:rgba(0,0,0,.35); align-items:stretch; }
+  #correr { flex:2; font-size:24px; padding:18px; background:#fff; color:#111; border-radius:14px; position:relative; overflow:hidden; }
+  #correr:disabled { opacity:.45; }
+  #inclinar { flex:1; font-size:13px; padding:8px; background:rgba(255,255,255,.75); }
+  #aviso { position:fixed; top:58px; left:50%; transform:translateX(-50%); width:92%; z-index:7;
+    background:#3a2a10; color:#ffd88a; padding:10px 14px; border-radius:10px; font-size:14px; display:none; text-align:center; }
+  #fim { display:none; z-index:12; background:rgba(14,17,22,.95); }
+  #fim ol { padding-left:22px; font-size:19px; }
+</style>
+<script type="importmap">
+{ "imports": { "trystero": "https://cdn.jsdelivr.net/npm/trystero@0.26.0/+esm" } }
+</script>
+</head>
+<body>
+
+<div class="tela" id="entrada">
+  <div class="card">
+    <h1>Pega-Pega</h1>
+    <p>O seu celular virou o controle. O jogo está passando na tela compartilhada.</p>
+    <input id="apelido" maxlength="14" placeholder="Seu apelido" autocomplete="off">
+    <button id="entrar">Entrar</button>
+    <p id="estadoRede" style="font-size:13px">procurando a tela…</p>
+    <p style="font-size:12px">O controle registra, de forma anônima, o tipo de aparelho e navegador, quanto tempo levou para encontrar a tela e se o sensor de inclinação funcionou. Faz parte do experimento da disciplina Tendências em Mídia e Interação (CIn/UFPE).</p>
+  </div>
+</div>
+
+<div id="jogo">
+  <div id="topo"><b id="meuNome"></b><span id="status">procurando a tela…</span></div>
+  <div id="area">
+    <div id="papel">esperando…</div>
+    <div id="subpapel"></div>
+    <div id="pontos">0.0s</div>
+    <div id="legenda">com o pega</div>
+    <div id="relogio"></div>
+    <div id="dicaArea">encoste o dedo aqui e arraste para andar · olhe para a tela compartilhada</div>
+  </div>
+  <div id="rodape">
+    <button id="correr">CORRER</button>
+    <button id="inclinar">Usar inclinação</button>
+  </div>
+</div>
+<div id="manche"><i></i></div>
+<div id="aviso"></div>
+
+<div class="tela" id="fim">
+  <div class="card">
+    <h1>Fim da rodada</h1>
+    <p>Ganha quem ficou menos tempo com o pega.</p>
+    <ol id="ranking"></ol>
+    <button id="fecharFim">Continuar</button>
+  </div>
+</div>
+
+<script type="module" src="controle.js"></script>
+</body>
+</html>

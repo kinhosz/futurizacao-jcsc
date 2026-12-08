@@ -4,6 +4,8 @@
 
 **Link para jogar:** https://kinhosz.github.io/futurizacao-jcsc/experimento/
 
+> **Versão final (10/12):** [Pega-Pega · Console](console/): pega-pega 3D em que a tela compartilhada é o console e o celular vira controle por QR code. Ver [`console/README.md`](console/README.md) e o [`REGISTRO.md`](../REGISTRO.md).
+
 ## O que é
 
 Um jogo 3D multiplayer que é só um link. Cada pessoa abre o endereço no celular ou no computador, escolhe um apelido e entra numa arena compartilhada com uma bolinha da sua cor. Andando, ela pinta o chão. Ganha quem tiver mais chão pintado ao fim de uma rodada de 2 minutos. Não tem instalação, loja, conta ou servidor de jogo: os navegadores se conectam direto entre si. Enquanto a turma joga, uma aba de observador registra quem conseguiu entrar, quanto tempo levou, em que aparelho e se o 3D rodou em WebGPU ou caiu para WebGL.

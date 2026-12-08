@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pega-Pega · Console</title>
+<style>
+  :root { --bg:#0e1116; --fg:#f2f2f2; --muted:#9aa3ad; --card:#1a1f27; --accent:#ffcc33; --lado:360px; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow:hidden; }
+  #cena { position:fixed; left:0; top:0; bottom:0; right:var(--lado); }
+  #lado { position:fixed; right:0; top:0; bottom:0; width:var(--lado); background:var(--card);
+    padding:18px; display:flex; flex-direction:column; gap:12px; border-left:1px solid #2a2f37; }
+  h1 { margin:0; font-size:26px; }
+  .sub { color:var(--muted); font-size:14px; margin:0; line-height:1.4; }
+  #qr { background:#fff; border-radius:12px; padding:10px; align-self:center; width:220px; height:220px; flex:none; }
+  #qr svg, #qr img { width:100%; height:100%; display:block; }
+  #link { font-family:ui-monospace, monospace; font-size:12px; color:var(--accent); word-break:break-all; text-align:center; }
+  #placar { flex:1; overflow:auto; font-size:18px; }
+  #placar div { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
+  #placar .com { background:rgba(232,38,43,.18); border-radius:6px; padding:3px 6px; }
+  #placar .vazio { color:var(--muted); font-size:14px; }
+  .botoes { display:flex; gap:6px; flex-wrap:wrap; }
+  button { font:inherit; font-size:14px; border-radius:10px; border:0; padding:9px 12px; background:var(--accent);
+    color:#111; font-weight:700; cursor:pointer; }
+  button.sec { background:#2a313b; color:var(--fg); }
+  #status { font-size:12px; color:var(--muted); }
+  #relogio { position:fixed; top:14px; left:calc((100% - var(--lado)) / 2); transform:translateX(-50%);
+    font-size:56px; font-weight:800; z-index:5; pointer-events:none; text-shadow:0 2px 10px #000; }
+  #banner { position:fixed; top:80px; left:calc((100% - var(--lado)) / 2); transform:translateX(-50%);
+    font-size:24px; font-weight:800; z-index:5; pointer-events:none; text-shadow:0 2px 6px rgba(0,0,0,.6);
+    background:rgba(0,0,0,.35); padding:4px 14px; border-radius:10px; white-space:nowrap; }
+  #banner:empty { display:none; }
+  #relogio { color:#fff; }
+  .nome { position:fixed; z-index:4; font-size:15px; font-weight:800; transform:translate(-50%,-100%);
+    pointer-events:none; text-shadow:0 1px 3px #000; white-space:nowrap; }
+  #fim { position:fixed; left:0; top:0; bottom:0; right:var(--lado); display:none; align-items:center; justify-content:center;
+    background:rgba(14,17,22,.85); z-index:8; }
+  #fim .card { background:var(--card); border-radius:16px; padding:28px 36px; min-width:380px; }
+  #fim ol { font-size:26px; padding-left:30px; }
+  #dados { position:fixed; inset:0; background:rgba(14,17,22,.97); z-index:9; overflow:auto; padding:18px; display:none; font-size:14px; }
+  #dados table { border-collapse:collapse; width:100%; }
+  #dados th, #dados td { text-align:left; padding:5px 8px; border-bottom:1px solid #2a2f37; }
+  #dados th { color:var(--muted); font-weight:600; }
+  #dados .resumo { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0 14px; }
+  #dados .resumo div { background:var(--card); padding:10px; border-radius:8px; }
+  #dados .resumo b { display:block; font-size:24px; }
+  #log { font-family:ui-monospace, monospace; font-size:12px; color:#c7cdd4; white-space:pre-wrap; margin-top:10px; }
+  .ruim { color:#ff8a8a; } .bom { color:#8aff9e; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.webgpu.js",
+  "trystero": "https://cdn.jsdelivr.net/npm/trystero@0.26.0/+esm",
+  "qrcode-generator": "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm"
+} }
+</script>
+</head>
+<body>
+<div id="cena"></div>
+<div id="relogio"></div>
+<div id="banner"></div>
+
+<aside id="lado">
+  <h1>Pega-Pega · Console</h1>
+  <p class="sub">A tela é o console. O seu celular é o controle.<br><b>Aponte a câmera para o QR code</b> e entre. Não precisa instalar nada.<br>Quem tem o 🔴 chapéu vermelho está com o pega. Ganha quem ficar <b>menos tempo</b> com ele.</p>
+  <div id="qr"></div>
+  <div id="link"></div>
+  <div id="placar"><div class="vazio">esperando jogadores…</div></div>
+  <div class="botoes">
+    <button id="iniciar">Iniciar rodada</button>
+    <button id="verDados" class="sec">Dados (P)</button>
+  </div>
+  <div id="status">carregando…</div>
+</aside>
+
+<div id="fim"><div class="card"><h1>Fim da rodada</h1><ol id="ranking"></ol></div></div>
+
+<div id="dados">
+  <div class="botoes">
+    <button id="baixar">Baixar dados (JSON)</button>
+    <button id="fecharDados" class="sec">Fechar (P)</button>
+  </div>
+  <div class="resumo">
+    <div><b id="rConectados">0</b>controles conectados</div>
+    <div><b id="rTempo">–</b>mediana até entrar</div>
+    <div><b id="rInclina">–</b>usaram inclinação</div>
+    <div><b id="rFalhas">0</b>falhas de conexão</div>
+  </div>
+  <table>
+    <thead><tr><th>apelido</th><th>aparelho</th><th>achou a tela</th><th>até jogar</th><th>controle</th><th>sensor</th><th>ping</th><th>pegou / foi pego</th></tr></thead>
+    <tbody id="tabela"></tbody>
+  </table>
+  <div id="log"></div>
+</div>
+
+<script type="module" src="tela.js"></script>
+</body>
+</html>
