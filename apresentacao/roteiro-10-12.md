@@ -7,11 +7,11 @@
 **0:00–0:45 · De onde vim**
 > Meu tema é o 15, o navegador como console. Em 17/11 vocês jogaram o Pinta Chão: um jogo 3D multiplayer que era só um link, sem servidor de jogo. A pergunta era se a fricção para jogar junto some ou só muda de lugar.
 
-**0:45–1:45 · O que o teste mostrou** (usar os números do `REGISTRO.md`)
-> [quantos entraram, quantos ficaram sozinhos, WebGPU × WebGL, o que travou]. As apostas X e Y se confirmaram…
+**0:45–1:45 · O que o teste mostrou**
+> Umas 5 a 7 pessoas jogaram, no computador e no celular, e entraram sem problema. Quem estava no 4G não conectou, como eu apostei. Errei numa aposta: achei que seria meio a meio entre WebGPU e WebGL, e quase todo mundo rodou em WebGPU. E vi duas coisas: ladrilhos sumindo e jogadores teletransportando, por causa do atraso entre os navegadores, e gente parada, porque pintar o chão não obrigava ninguém a interagir.
 
 **1:45–2:30 · O que mudou**
-> Na versão final, a tela compartilhada vira o console e o celular de vocês vira só o controle. E troquei o jogo por um pega-pega 3D. O celular não carrega mais 3D, só manda a direção e o "correr". Quem desenha e decide quem pegou quem é a tela. É a ideia A do meu brainstorming.
+> Por isso mudei duas coisas. Troquei o jogo por um pega-pega 3D: quem fica parado é pego. E a tela compartilhada virou o console, com o celular de vocês só como controle: agora existe uma cópia só do jogo, então nada some nem teletransporta. O celular não carrega mais 3D, só manda a direção e o "correr". Quem desenha e decide quem pegou quem é a tela. É a ideia A do meu brainstorming.
 
 **2:30–4:15 · Demonstração ao vivo**
 > Escaneiem o QR code, ponham um apelido e entrem. Arrastem o dedo para andar e apertem CORRER para fugir. Quem tem o chapéu vermelho está com o pega: ganha quem ficar menos tempo com ele.

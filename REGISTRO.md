@@ -6,44 +6,40 @@
 
 **Pergunta:** se um jogo 3D multiplayer virar só um link, sem loja, sem instalação e sem servidor de jogo, a fricção para jogar junto some ou só muda de lugar?
 
-> ⚠️ **RASCUNHO.** Os trechos `[PREENCHER]` dependem do que aconteceu de fato em 17/11 (anotações do dia e JSON do painel). Nada foi inventado.
+*Os números abaixo são aproximados, anotados de memória depois do teste.*
 
 ## 1. O que a turma fez que eu não esperava
 
-[PREENCHER: fatos observados no teste, não opiniões. Exemplos do tipo de coisa que entra aqui: quem não conseguiu entrar e em que aparelho/rede; o que fizeram com o jogo que eu não tinha previsto; o que comentaram; onde travaram; se jogaram mais de uma rodada.]
-
-- [PREENCHER]
-- [PREENCHER]
-- [PREENCHER]
+- **Ninguém travou para entrar, exceto no 4G.** Cerca de 5 a 7 pessoas jogaram, pelo computador ou pelo celular, e entraram sem dificuldade. Ninguém ficou esperando o 3D carregar, que era metade da minha aposta 4. Quem estava no 4G não conseguiu se conectar com os outros, como eu tinha previsto.
+- **Quase todo mundo rodou em WebGPU.** Eu apostei em meio a meio entre WebGPU e WebGL. Na prática, a maioria caiu no WebGPU e, pelo que vi, ninguém no WebGL.
+- **Ladrilhos sumiam e bolinhas "teletransportavam".** Alguns ladrilhos pintados sumiam depois que a pessoa passava por eles, e às vezes um jogador pulava de lugar. É o atraso entre os navegadores (P2P): cada aparelho tinha a sua versão do chão até o painel corrigir.
+- **A turma jogou, mas sem animação.** Foi uma rodada longa, e **alguns jogadores ficaram parados**. Pintar o chão não obrigava ninguém a interagir com ninguém, então quem parava não atrapalhava nem era atrapalhado.
+- **Ninguém precisou perguntar como funcionava sem servidor.** Eu já tinha explicado a tecnologia antes, então a aposta 3 ("a turma vai perguntar") não chegou a ser testada de verdade.
+- **Na conversa,** o professor gostou e perguntou qual seria a ideia do projeto a partir dali.
 
 ## 2. O que eu mudei por causa disso
 
-A versão final (`experimento/console/`) junta o experimento com a ideia A do meu `ideias.md` ("o projetor é o console, o celular é o controle"):
-
-- **O celular não carrega mais 3D.** A tela compartilhada roda a arena, e o celular baixa só um controle de poucos KB, sem three.js. *Por causa de:* [PREENCHER: p.ex. gente esperando o 3D carregar, aparelhos lentos/com fps baixo, diferença WebGPU × WebGL].
-- **A tela é a autoridade do jogo.** Ela move todo mundo e decide quem pegou quem. Acaba a conexão de todos com todos para saber o estado do jogo e a diferença de placar entre telas. *Por causa de:* [PREENCHER: p.ex. conexões parciais, placares diferentes entre aparelhos].
-- **Entrada por QR code na tela.** *Por causa de:* [PREENCHER: p.ex. demora/confusão para achar o link no chat].
-- **O jogo virou pega-pega 3D** (perseguir e fugir, com botão de correr), no lugar de pintar o chão. *Por causa de:* [PREENCHER: p.ex. a turma jogou pouco tempo, pintar o chão tinha pouca interação entre jogadores. Se a troca não veio do teste, dizer isso com honestidade: foi para tornar visível a latência da interação direta].
-- **Inclinação do celular como controle opcional**, medindo quem consegue a permissão do sensor (no iPhone, ela exige um toque e aceitar um pedido). Fricção nova que a versão final passa a medir.
+- **O jogo virou pega-pega 3D.** *Por causa de:* gente parada numa rodada sem animação. No pega-pega, quem fica parado é pego. O jogo obriga a perseguir ou fugir, e todo mundo participa sem estragar a experiência de quem está jogando. Também ganhou botão de correr, obstáculos para se esconder e bonecos com mais personalidade.
+- **A tela compartilhada virou o console e o celular virou o controle.** *Por causa de:* duas coisas. Primeiro, os ladrilhos sumindo e os teletransportes, porque cada aparelho tinha a sua cópia do jogo. Agora só existe uma cópia: a tela move todo mundo e decide quem pegou quem, e o celular só manda a direção. Segundo, isso aproxima o experimento do foco das minhas apresentações: o celular como controle e a tela como console (a ideia A do `ideias.md`). Antes, cada pessoa via o jogo na própria tela.
+- **Entrada por QR code na tela**, que é o jeito natural de entrar quando o jogo está numa tela compartilhada.
+- **Inclinação do celular como controle opcional.** No iPhone ela exige tocar num botão e aceitar a permissão do sensor. Isso cria uma fricção nova, e a versão final passa a medir quem consegue.
 
 ## 3. O que eu decidi não mudar, e por quê
 
-- **Continua sem servidor TURN.** Quem está no 4G com NAT de operadora pode continuar sem conseguir entrar ([PREENCHER: quantos foram afetados em 17/11]). Pôr um TURN resolveria, mas esconderia exatamente o que a pergunta quer medir: a fricção que sai da loja e vai para a rede de cada um. Também custaria dinheiro e recolocaria um intermediário.
-- **Continua sem servidor de jogo.** A "lógica do console" roda no navegador da tela. Os navegadores continuam se encontrando por relays públicos da rede Nostr. Nos testes de 08/12, alguns desses relays estavam fora do ar, bloqueando ou limitando acesso, e a conexão funcionou pelos que restaram. Essa dependência de terceiros fica visível de propósito.
-- **Continua sendo só um link**, sem loja, sem instalação e sem conta.
+- **Continua sem servidor TURN.** O 4G continua podendo falhar. Um TURN resolveria, mas é pago e é um intermediário a mais. Prefiro deixar visível que essa é a fricção que sobra.
+- **Continua sem servidor de jogo.** A lógica do console roda no navegador da tela. Para os navegadores se encontrarem, continuo usando os relays públicos da rede Nostr. Nos meus testes de 08/12, alguns relays estavam fora do ar ou limitando acesso, e a conexão funcionou pelos que restaram.
+- **Continuo usando a biblioteca 3D da web (three.js), e não a minha.** Cheguei a pensar em usar a minha própria biblioteca de 3D. Mas ligar ela ao navegador seria complexo demais para o ganho, e a da web saiu melhor.
 - **O Pinta Chão original ficou intacto** em `experimento/`, porque é a versão que a turma testou.
 
-**A pergunta ficou:** [PREENCHER — mais clara / mais confusa / mudou. Hipótese a confirmar com os dados: *mais clara: a fricção não some, muda de lugar. Sai da loja e da instalação e vai para a rede de cada um e para peças de terceiros. Tirar o 3D do celular resolve o carregamento, mas não resolve a rede.*]
+**A pergunta ficou mais clara:** a fricção não some, muda de lugar. Saiu da loja e da instalação e foi para a rede de cada um (o 4G, porque não vou pagar TURN) e para peças de terceiros. E dela saiu uma pergunta nova: o "sem servidor" ainda depende de um mínimo de hospedagem (GitHub Pages). E se ele sair do ar ou passar a ser pago? Já os relays públicos, acredito que vão continuar existindo, porque fazem parte da internet descentralizada: um relay pode cair, mas a rede como um todo continua.
 
 ---
 
-## Anexo — apostas e dados
+## Anexo — apostas (escritas antes do teste, no README) × o que aconteceu
 
-| # | Aposta (escrita antes do teste, no README) | Confirmou? |
+| # | Aposta | O que aconteceu |
 |---|---|---|
-| 1 | Uns poucos falham (2–3 pessoas, até ¼ da turma), principalmente no 4G | [PREENCHER] |
-| 2 | Meio a meio entre WebGPU e WebGL | [PREENCHER] |
-| 3 | A turma vai comentar a tecnologia (multiplayer sem servidor) | [PREENCHER] |
-| 4 | A fricção aparece na rede/4G e no carregamento da página | [PREENCHER] |
-
-Dados brutos do teste de 17/11: [PREENCHER: `experimento/dados/<arquivo>.json`]
+| 1 | Uns poucos falham, principalmente no 4G | **Confirmou.** Quem estava no 4G não conectou. |
+| 2 | Meio a meio entre WebGPU e WebGL | **Errei.** A maioria rodou em WebGPU, e ninguém em WebGL, pelo que vi. |
+| 3 | A turma vai comentar a tecnologia | **Não deu para testar.** Eu expliquei antes, então ninguém precisou perguntar. |
+| 4 | A fricção aparece na rede/4G e no carregamento | **Metade.** A rede/4G sim. O carregamento não: ninguém ficou esperando. |
