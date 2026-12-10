@@ -29,6 +29,18 @@ const CONGELA = 1500, SEM_VOLTA = 2500;
 const DURACAO_RODADA = (Number(params.get('segundos')) || 90) * 1000;
 const APP_ID = 'tmi-ufpe-jcsc-pega-pega-console';
 
+// TURN opcional (só quando o link tem ?turn). Sem ?turn, continua só conexão direta.
+//   ?turn                      usa o Open Relay público (sem conta)
+//   ?turn=turn:host:porta&tu=usuario&tp=senha   usa outro servidor TURN
+const TURN = params.has('turn') ? (() => {
+  const url = params.get('turn');
+  if (url) return [{ urls: url.split(','), username: params.get('tu') || undefined, credential: params.get('tp') || undefined }];
+  return [{ urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turns:openrelay.metered.ca:443?transport=tcp'],
+            username: 'openrelayproject', credential: 'openrelayproject' }];
+})() : undefined;
+const sufixoTurn = params.has('turn') ? '&' + ['turn', 'tu', 'tp'].filter(k => params.has(k))
+  .map(k => params.get(k) ? `${k}=${encodeURIComponent(params.get(k))}` : k).join('&') : '';
+
 const $ = id => document.getElementById(id);
 const agora = () => Math.round(performance.now() - T0);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -40,7 +52,7 @@ const corDe = id => new THREE.Color().setHSL(matizDe(id) / 360, 0.7, 0.55);
 const css = id => `hsl(${matizDe(id)},70%,55%)`;
 
 // ---------- QR code ----------
-const linkControle = new URL(`controle.html?sala=${encodeURIComponent(SALA)}`, location.href).href;
+const linkControle = new URL(`controle.html?sala=${encodeURIComponent(SALA)}${sufixoTurn}`, location.href).href;
 {
   const qr = qrcode(0, 'M');
   qr.addData(linkControle); qr.make();
@@ -225,7 +237,7 @@ function verificarPega(t) {
 
 // ---------- rede ----------
 const falhas = [];
-const sala = joinRoom({ appId: APP_ID }, SALA, {
+const sala = joinRoom({ appId: APP_ID, ...(TURN && { turnConfig: TURN }) }, SALA, {
   onJoinError: d => {
     falhas.push({ t: agora(), par: d.peerId, erro: String(d.error).slice(0, 120) });
     registrar(`falha de conexão com ${nomeDe(d.peerId)}: ${String(d.error).slice(0, 80)}`, 'ruim');

@@ -9,6 +9,18 @@ const params = new URLSearchParams(location.search);
 const SALA = (params.get('sala') || 'aula').toLowerCase();
 const APP_ID = 'tmi-ufpe-jcsc-pega-pega-console';
 
+// TURN opcional (só quando o link tem ?turn). Sem ?turn, continua só conexão direta.
+//   ?turn                      usa o Open Relay público (sem conta)
+//   ?turn=turn:host:porta&tu=usuario&tp=senha   usa outro servidor TURN
+const TURN = params.has('turn') ? (() => {
+  const url = params.get('turn');
+  if (url) return [{ urls: url.split(','), username: params.get('tu') || undefined, credential: params.get('tp') || undefined }];
+  return [{ urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turns:openrelay.metered.ca:443?transport=tcp'],
+            username: 'openrelayproject', credential: 'openrelayproject' }];
+})() : undefined;
+const sufixoTurn = params.has('turn') ? '&' + ['turn', 'tu', 'tp'].filter(k => params.has(k))
+  .map(k => params.get(k) ? `${k}=${encodeURIComponent(params.get(k))}` : k).join('&') : '';
+
 const $ = id => document.getElementById(id);
 const agora = () => Math.round(performance.now() - T0);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -35,7 +47,7 @@ const telas = new Set();
 const falhas = [];
 let tViuTela = null, tClicou = null, meuNome = '', entrou = false, ping = null;
 
-const sala = joinRoom({ appId: APP_ID }, SALA, {
+const sala = joinRoom({ appId: APP_ID, ...(TURN && { turnConfig: TURN }) }, SALA, {
   onJoinError: d => falhas.push({ t: agora(), erro: String(d.error).slice(0, 120) })
 });
 const oi = sala.makeAction('oi');
