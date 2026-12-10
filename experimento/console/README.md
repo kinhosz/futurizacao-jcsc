@@ -48,6 +48,7 @@ Bibliotecas por CDN, com versões fixas: three.js 0.186.1, trystero 0.26.0, qrco
 | `?sala=nome` | Usa outra sala. O padrão é `aula`. O QR code já leva a sala junto. |
 | `?segundos=60` | Duração da rodada. O padrão é 90. |
 | `?webgl` | Força WebGL, para comparar. |
+| `?turn` | Liga um TURN (intermediário) para redes que bloqueiam a conexão direta. Sozinho, usa o Open Relay público, que não funcionou em 10/12. Com servidor e credencial: `?turn=url1,url2&tu=usuario&tp=senha`. O QR leva os parâmetros para o controle. A senha fica visível no link. |
 
 **Rodar localmente:** na pasta `experimento/`, `python3 -m http.server 8000` e abrir `http://localhost:8000/console/`. Os controles podem ser outras abas do mesmo computador (setas ou WASD para andar, espaço para correr). **O celular não funciona pelo IP local** (`http://192.168.x.x`): o Trystero usa `crypto.subtle`, que o navegador só libera em HTTPS ou `localhost`. Para testar com celular, use a versão publicada no GitHub Pages (ou um túnel HTTPS).
 
@@ -59,7 +60,7 @@ Também vi uma coisa nos logs: alguns relays Nostr padrão do Trystero estavam c
 
 ## Limitações
 
-- Continua sem servidor TURN. Quem estiver num 4G com NAT de operadora pode não achar a tela, como no teste de 17/11.
+- Sem `?turn`, continua sem servidor TURN. Quem estiver num 4G com NAT de operadora, ou numa rede de faculdade, pode não achar a tela, como no teste de 17/11 e na apresentação de 10/12. Com `?turn`, é preciso uma credencial de TURN (ver o `README.md` da raiz).
 - O Trystero conecta todos com todos, inclusive controle com controle, embora o controle só fale com a tela. Funciona para uma turma, não para centenas.
 - Uma tela por sala. Se duas telas abrirem a mesma sala, o painel avisa.
 - Na chamada remota, a tela compartilhada chega a cada um com o atraso do Meet (de uma fração de segundo a alguns segundos). O controle é direto, mas a imagem não é. Num pega-pega isso **se sente**: é dado sobre onde a latência está de verdade.
