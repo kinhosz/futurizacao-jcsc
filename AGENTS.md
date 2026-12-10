@@ -6,5 +6,5 @@ Regras curtas:
 - **Nenhuma senha ou chave no repositório**, porque ele é público. A credencial TURN vai só no link.
 - **Não altere o Pinta Chão** (`experimento/index.html`, `experimento/jogo.js`). A versão de trabalho é `experimento/console/`.
 - **Não faça push sem autorização do dono**: o push publica no GitHub Pages.
-- **Não invente dados de teste.** Marque o que falta como "a confirmar".
+- **Não invente dados de teste.** Declare o que falta como não medido.
 - **Não use `rm`** sem pedir.

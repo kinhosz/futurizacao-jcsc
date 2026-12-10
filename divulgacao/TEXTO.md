@@ -14,4 +14,4 @@ A conclusão provisória: o atrito não some, muda de lugar. Ele sai da loja de 
 
 **Para experimentar:** abra https://kinhosz.github.io/futurizacao-jcsc/experimento/console/ num computador e escaneie o QR code com o celular. São precisas pelo menos duas pessoas.
 
-**Assinatura:** *a confirmar pelo aluno (nome como quer que apareça, ou "sem nome")*
+**Assinatura:** jcsc

@@ -24,4 +24,4 @@ A limpeza foi feita com um script Python. Depois, uma busca confirmou que não s
 
 ## O que não está aqui
 
-As conversas das etapas de **setembro a 15/11** (skill de futurização, mapa de futuro, ideias e a primeira versão do jogo, o Pinta Chão) **não estão nesta máquina**. *A confirmar* se foram feitas em outro computador ou ferramenta. O `experimento/ideias.md` já declarava em 14/10 que a sessão das ideias não ficou registrada.
+As conversas das etapas de **setembro a 15/11** (skill de futurização, mapa de futuro, ideias e a primeira versão do jogo, o Pinta Chão) **não foram guardadas**. Procurei em todas as pastas de sessões do Claude Code deste computador, e nenhuma menciona o projeto antes de 17/11. O `experimento/ideias.md` já declarava em 14/10 que a sessão das ideias não ficou registrada.

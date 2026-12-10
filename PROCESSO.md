@@ -2,7 +2,7 @@
 
 **Aluno:** jcsc · **Tema 15:** O navegador como console: 3D e XR sem instalação
 
-> Este arquivo foi redigido pelo Claude Code em 10/12/2026, em primeira pessoa, a partir do `git log`, dos arquivos do repositório e das conversas em [`conversas/`](conversas/). Cada afirmação aponta para a prova. O que não tem prova está marcado como **a confirmar**.
+> Este arquivo foi redigido pelo Claude Code em 10/12/2026, em primeira pessoa, a partir do `git log`, dos arquivos do repositório e das conversas em [`conversas/`](conversas/). Cada afirmação aponta para a prova. O que não tem prova está dito como sem registro.
 
 **Sobre o histórico:** o projeto nasceu no git. O repositório começa em 09/09/2026 (commit `823df69`) e tem 17 commits até 10/12, em 6 dias de trabalho diferentes, não um envio único.
 
@@ -38,7 +38,7 @@
 
 - **O que eu queria:** um jogo 3D multiplayer que fosse só um link, sem servidor de jogo, com um painel que medisse a fricção (tempo até entrar, WebGPU × WebGL, falhas de conexão).
 - **O que foi feito:** `experimento/index.html` e `jogo.js` (commit `7f67323`), ajustes no painel (`67fcc68`, `1e9fe88`), as apostas e os testes prévios no README (`b8b04c3`) e as notas do dia do teste (`45d45ab`).
-- **Uso de IA:** **a confirmar.** Os commits dessa data não têm a linha `Co-Authored-By` da IA, e a conversa não está guardada.
+- **Uso de IA:** sem registro. Os commits dessa data não têm a linha `Co-Authored-By` da IA, e a conversa não foi guardada. Não dá para provar, nem num sentido nem no outro, quanto a IA participou.
 - **Como conferi:** testes próprios em 15/11, registrados no `experimento/README.md`. Três aparelhos no mesmo Wi-Fi conectaram em 1 a 2 s. Uma pessoa no Brasil conectou comigo na Bélgica. O meu iPhone no 4G **não** conectou.
 - **Decisão:** não pôr TURN. Medir a falha fazia parte da pergunta.
 
@@ -50,6 +50,11 @@
 - **Como conferi:** a IA checou no `git log -p` que a sala padrão `aula` existia desde o primeiro commit, quando eu achei que as salas tinham mudado.
 - **Onde travei:** não baixei o JSON do painel. Os números do `REGISTRO.md` são de memória, e isso está dito no registro.
 
+## Entre 15/11 e 08/12 — a apresentação final de 30 minutos
+
+- O calendário da disciplina marcava a minha apresentação final de 30 minutos para **26/11** (online).
+- Não há commit, arquivo nem conversa desse período, e não há slides dela. A conversa de 08/12 começa com "precisamos fazer o projeto final, mas eu não tenho nenhuma ideia". Ou seja, a versão final ainda não existia em 26/11.
+
 ## Etapa 5 — A versão final: Pega-Pega · Console (08/12)
 
 [Conversa de 08/12](conversas/claude-code/2026-12-08_versao-final-pega-pega.md)
@@ -60,7 +65,7 @@
 - **O que a IA recusou fazer:** inventar os dados do teste. O rascunho do `REGISTRO.md` saiu com `[PREENCHER]`, e ela me fez 14 perguntas. Também apontou que a troca para pega-pega **não** tinha vindo do teste, e que eu não devia inventar um motivo. Quando respondi, apareceu o motivo real: na rodada de 17/11, gente ficou parada.
 - **O que eu aceitei, e por quê:** a arquitetura "tela é o console", porque resolve os ladrilhos sumindo (uma cópia só do jogo) e é o foco das minhas apresentações. Também a reescrita do `REGISTRO.md` no formato da página do movimento 3 (commit `0382af2`) e o preenchimento com as minhas respostas (`39bb2ae`).
 - **O que a IA pediu para eu conferir:** ela reescreveu "algumas pessoas que estavam com 4G" como "quem estava no 4G não conseguiu se conectar" e pediu que eu confirmasse.
-- **Como conferi:** a IA testou com Chrome headless, com uma tela e 2 e depois 3 controles pela rede real (relays Nostr). Nesse teste ela achou e corrigiu dois erros: o tempo com o pega era contado a menos quando a tela rodava devagar, e a câmera cortava a arena. Depois do push, testou de novo pelo link publicado. Eu testei no meu celular e achei que "ficou pica".
+- **Como conferi:** a IA testou com Chrome headless, com uma tela e 2 e depois 3 controles pela rede real (relays Nostr). Nesse teste ela achou e corrigiu dois erros: o tempo com o pega era contado a menos quando a tela rodava devagar, e a câmera cortava a arena. Depois do push, testou de novo pelo link publicado. Depois do push, aprovei a versão ("ficou pica"). A conversa não registra os detalhes do meu teste no celular.
 - **Onde travei:** o celular não funciona pelo IP local, porque o `crypto.subtle` exige HTTPS. Foi descoberto no teste e anotado no README do console. Por isso precisei autorizar o push para testar no celular.
 - **Commits:** `a152062`, `4e35c67`, `0382af2`, `39bb2ae`. Todos com `Co-Authored-By: Claude Opus 5.5`, e todos feitos depois do meu "pode subir".
 
@@ -85,7 +90,7 @@
 - **O que ele fez:** leu a página de materiais da entrega final, limpou e copiou as conversas, tirou os prints do jogo (Chrome headless pelo link publicado, com controles simulados), desenhou os esquemas e a capa, montou o PDF de 10/12 e escreveu `README.md`, `PROCESSO.md`, `RELATORIO-COMPLETO.md`, `HANDOFF.md`, `AGENTS.md` e `divulgacao/`. Também completou o `REGISTRO.md` com o adendo de 10/12.
 - **O que eu recusei:** um comando `rm ../shots/*`, para apagar prints antigos numa pasta temporária. Interrompi e pedi que não usasse `rm`. A IA passou a gravar em pastas novas.
 - **Como conferi:** busca nas conversas exportadas por senha, usuário do TURN, e-mails e imagens (nenhum resultado), e o teste do handoff (no fim do `HANDOFF.md`).
-- **A confirmar:** que eu li e corrigi o `RELATORIO-COMPLETO.md` (seção final).
+- **Revisão do relatório:** pedi que a própria IA fizesse a revisão ("faça você, você já tem contexto"). Ela conferiu o relatório contra o repositório, o site da disciplina e o meu computador, e corrigiu o que estava errado ou em aberto. A lista está na seção final do `RELATORIO-COMPLETO.md`. **Eu não li o relatório linha a linha.**
 
 ---
 
@@ -93,10 +98,10 @@
 
 | Ferramenta | Para quê | Custo |
 |---|---|---|
-| Claude Code (Sonnet 5 em setembro, segundo o `SKILL.md`; Claude Opus 5.5 em dezembro, segundo os commits) | skill, mapa, ideias, versão final, TURN, entrega | **a confirmar:** plano e valor da assinatura, e se a cota acabou |
+| Claude Code (Sonnet 5 em setembro, segundo o `SKILL.md`; Claude Opus 5.5 em dezembro, segundo os commits) | skill, mapa, ideias, versão final, TURN, entrega | plano **Claude Pro** (assinatura mensal individual, segundo a configuração da conta). O valor exato da fatura não está registrado. **A cota não acabou** em nenhuma das sessões guardadas: não há aviso de limite nelas |
 | GitHub + GitHub Pages | repositório e hospedagem do jogo | grátis |
 | Relays Nostr públicos, STUN do Google e da Cloudflare | os navegadores se encontrarem | grátis, de terceiros |
-| Metered (TURN) | demo de 10/12 na rede da faculdade | grátis (plano de 500 MB por mês, sem cobrança extra). Uso da cota: **a confirmar** |
+| Metered (TURN) | demo de 10/12 na rede da faculdade | grátis (plano de 500 MB por mês, sem cobrança extra). Uso da cota: não anotado; a credencial já foi apagada |
 | three.js, Trystero, qrcode-generator (jsDelivr) | 3D, rede e QR | grátis, código aberto |
 
 ## O que não foi para a IA
@@ -117,6 +122,6 @@
 ## O que eu ainda não sei sobre o meu projeto
 
 - **O que não testei:** o pega-pega com muita gente ao mesmo tempo e com o celular no 4G e com TURN. Também não testei a inclinação no Android.
-- **Números que faltam:** quantas pessoas jogaram em 10/12 e quanto da cota do TURN foi usado.
+- **Números que faltam:** quantas pessoas jogaram em 10/12 e quanto da cota do TURN foi usado. O JSON da tela não foi salvo, então esses números se perderam.
 - **O que não sei por quê:** se o Open Relay público caiu de vez ou se foi bloqueado só pela rede da faculdade.
 - **Quanto confio na resposta "a fricção muda de lugar":** confio na direção, mas com uma amostra pequena e anotada de memória, de uma turma de computação que já sabia como o jogo funcionava. Não sei se o mesmo vale para quem não é da área.

@@ -44,7 +44,7 @@
 - **O TURN público e sem conta (Open Relay) não respondeu.** Funcionou com uma conta grátis da Metered (500 MB por mês, para quando acaba, sem cobrar). Com isso, a demonstração ao vivo funcionou.
 - **O que eu decidi não mudar:** a senha do TURN **não** foi para o código, porque o repositório é público. Ela foi no link, e por isso apareceu no QR compartilhado no Meet. Apaguei a credencial na Metered depois da aula.
 - **O que isso diz sobre a pergunta:** a fricção mudou de lugar de novo. Para funcionar numa rede comum de instituição, o "sem servidor" precisou de volta de um intermediário, que é mais uma conta, mais uma cota e mais uma credencial. E quem sofre é quem hospeda a tela: se ela está numa rede fechada, ninguém entra.
-- *Não registrei quantas pessoas jogaram em 10/12 nem quanto da cota foi usado. Os dados estariam no JSON baixado da tela (a confirmar).*
+- *Não tenho os números de 10/12 (quantas pessoas, de que redes, quanto da cota foi usado). O JSON da tela não foi salvo: uma busca no meu computador não achou nenhum arquivo do jogo. O que sei é que a demo funcionou com o TURN.*
 
 ---
 

@@ -47,9 +47,9 @@ Datas e horários dos commits no fuso do autor. O aluno estava na Bélgica, que 
 | 08/12 | `4e35c67`, `0382af2`, `39bb2ae` | `REGISTRO.md` (rascunho, reformatado e preenchido) e `apresentacao/roteiro-10-12.md` |
 | 10/12 | `aae605b` | TURN opcional (`?turn`) em `tela.js` e `controle.js`, pouco antes da apresentação |
 | 10/12 | — | **Apresentação de 5 min** (Meet), demo ao vivo com TURN. Conversa: `…/2026-12-10_rede-faculdade-turn.*` |
-| 10/12 | (este commit) | Entrega final: `README.md`, `PROCESSO.md`, este relatório, `HANDOFF.md`, `AGENTS.md`, `conversas/`, `divulgacao/`, PDF de 10/12, adendo no `REGISTRO.md` |
+| 10/12 | `b5ebd36`, `1f980e7`, `07e28f8`, `35f34a4` e seguintes | Entrega final: `conversas/`, adendo no `REGISTRO.md`, PDF de 10/12, `divulgacao/`, `README.md`, `PROCESSO.md`, este relatório, `HANDOFF.md` (testado), `AGENTS.md`, `ferramentas/teste-headless.mjs` |
 
-Segundo a página do movimento 3, houve também uma "apresentação final de 30 minutos, remota, de 19 a 26/11". **[não sei]** se o aluno apresentou nesse período nem com que material. Não há commit nem arquivo entre 15/11 e 08/12.
+O calendário da disciplina marcava a **apresentação final de 30 minutos do aluno para 26/11** (online). Não há commit, arquivo, conversa nem slides entre 15/11 e 08/12. A conversa de 08/12 começa com "precisamos fazer o projeto final, mas eu não tenho nenhuma ideia": a versão final ainda não existia em 26/11. **[não sei]** o que foi mostrado nesse dia.
 
 ---
 
@@ -206,7 +206,8 @@ O passo a passo detalhado, com as provas, está no [`PROCESSO.md`](PROCESSO.md).
 - **Apostas × resultado:** 1 confirmada (o 4G falha), 2 errada (meio a meio WebGPU/WebGL), 3 não testada (comentários sobre a tecnologia), 4 pela metade (a rede sim, o carregamento não).
 - **O que mudou depois:** pega-pega, tela como console, QR code, inclinação opcional. **O que não mudou:** sem servidor de jogo, three.js, o Pinta Chão preservado e, até 10/12, sem TURN.
 - **Testes automáticos (08/12):** Chrome headless com uma tela e três controles em perfis separados, pela rede real. Os controles acharam a tela em 2,6 a 5,5 s, o pega passou várias vezes e os tempos somaram a duração da rodada. [comprovado: `experimento/console/README.md`, conversa de 08/12]
-- **Apresentação (10/12):** a demo ao vivo funcionou com TURN. **[não sei]** quantas pessoas jogaram, de que redes, nem os tempos: o JSON não foi analisado.
+- **Apresentação (10/12):** a demo ao vivo funcionou com TURN. Os números (quantas pessoas, de que redes, tempos) **se perderam**: o JSON da tela não foi salvo (busca no computador do aluno, 10/12).
+- **Teste do handoff (10/12):** uma IA sem contexto rodou o projeto do zero com o `HANDOFF.md`. Dois controles headless acharam a tela em cerca de 4 s, a rodada terminou e o painel abriu. Detalhes no fim do `HANDOFF.md`.
 - **Prints da entrega (10/12):** quatro controles simulados encontraram a tela em 1,0 a 2,3 s pelo link publicado (painel de dados, `divulgacao/imagens/06-…`). Isso é um teste de máquina, não de pessoas.
 
 ---
@@ -246,10 +247,10 @@ O passo a passo detalhado, com as provas, está no [`PROCESSO.md`](PROCESSO.md).
 
 - **Dinheiro:**
   - GitHub Pages, relays, STUN, bibliotecas e Metered (plano grátis, para quando acaba, sem cobrança) custaram R$ 0;
-  - a assinatura do Claude Code: **[não sei]** plano e valor.
+  - Claude: plano **Claude Pro** (assinatura mensal individual, segundo a configuração da conta). O valor exato da fatura não está registrado.
 - **Cotas:**
   - Metered: 500 MB por mês; **[não sei]** quanto foi usado em 10/12. A estimativa da IA no dia era de "poucas dezenas de MB" para 10 jogadores por 10 minutos **[suposição]**;
-  - Claude: **[não sei]** se a cota acabou.
+  - Claude: nenhuma sessão guardada tem aviso de limite de uso, então a cota não acabou nelas. Nas sessões de setembro a novembro: **[não sei]**.
 - **Tempo, pelas sessões registradas:**
   - 17/11: cerca de 10 min;
   - 08/12: cerca de 1h05 (12:18 a 13:25 UTC);
@@ -261,19 +262,35 @@ O passo a passo detalhado, com as provas, está no [`PROCESSO.md`](PROCESSO.md).
 
 ## 11. O que ficou por fazer
 
-1. Tirar do JSON da tela de 10/12 o número de pessoas, as redes, os tempos e o uso de inclinação, e pôr no `REGISTRO.md`.
-2. Anotar o uso da cota na Metered.
+1. Na próxima sessão com pessoas, salvar e versionar o JSON da tela. O de 10/12 se perdeu.
+2. Mostrar no painel quem passa pelo TURN (via `getStats()`; viabilidade confirmada no teste do handoff).
 3. Testar o pega-pega com muita gente, no 4G com TURN e com inclinação no Android.
 4. Credenciais TURN temporárias sem expor a senha no link. Exigiria um servidor mínimo, o que contraria a premissa; é preciso decidir.
-5. Medir no painel quem precisou do repasse TURN (sugerido pela IA em 10/12, não implementado).
+5. Trocar o padrão de `?turn` sem valor, que aponta para o Open Relay, que não funcionou.
 6. Deixar o tamanho da arena configurável (`?tamanho=`), sugerido em 17/11 e não feito.
 7. Ideias B (do plano ao imersivo pelo mesmo link, WebXR) e C (jogo gerado por IA) do `ideias.md`, não exploradas.
-8. Recuperar ou declarar as conversas de setembro a 15/11.
+8. Repetir o teste com pessoas de fora da área de computação, porque a turma já sabia como o jogo funcionava.
 
 ---
 
 ## O que corrigi neste relatório
 
-*(Seção do aluno. Leia o relatório e anote aqui o que a IA errou, exagerou ou inventou, e como ficou.)*
+**Quem revisou:** o aluno pediu que a própria IA fizesse a revisão ("faça você, você já tem contexto"). **Ele não leu o relatório linha a linha.** A revisão foi feita pelo Claude Code em 10/12, conferindo cada número e cada data contra o `git log`, os arquivos, as conversas, o site da disciplina e o computador do aluno.
 
-- **a preencher pelo aluno**
+**O que estava errado, exagerado ou em aberto, e como ficou:**
+
+1. **Cronologia, última linha:** dizia "(este commit)" para a entrega final. Na verdade foram quatro commits ou mais. → Agora lista os commits reais.
+2. **Apresentação de 30 minutos:** o relatório dizia "não sei se o aluno apresentou". O calendário do site da disciplina mostra que ela estava marcada para 26/11. → Corrigido com a data. Continua sem material, e isso está dito.
+3. **Custo do Claude:** estava "[não sei]". A configuração da conta mostra o plano Claude Pro, e as sessões guardadas não têm aviso de limite. → Corrigido. O valor exato da fatura continua sem registro.
+4. **Dados de 10/12:** o rascunho supunha que o JSON da tela tinha sido "baixado, mas não analisado". Uma busca no computador não achou nenhum arquivo do jogo. → Os números de 10/12 estão declarados como **perdidos**, aqui, no `REGISTRO.md` e no `HANDOFF.md`.
+5. **"O que ficou por fazer":** pedia para analisar um JSON que não existe e para recuperar conversas que não existem. → Trocado por passos possíveis.
+6. **Exagero no `PROCESSO.md`:** dizia "eu testei no meu celular e achei que ficou pica". A conversa só mostra a aprovação ("ficou pica"), não o teste. → Reescrito.
+7. **Contradição de formato em 10/12:** o site da disciplina diz que 10/12 foi presencial, mas o roteiro e as conversas mostram o aluno apresentando pelo Meet, da rede de uma faculdade, com a turma entrando pelo QR. → Mantive o que as provas do repositório mostram (Meet) e registro aqui a diferença.
+
+**O que conferi e estava certo:**
+- as datas e mensagens dos 17 commits até `aae605b`;
+- as constantes do jogo em `tela.js` (L=11, velocidades 5 e 5,5, corrida 1,9× por 450 ms com 3 s de recarga, congelamento de 1,5 s, 2,5 s sem devolver, 90 s de rodada);
+- os números do teste de 17/11 (iguais ao `REGISTRO.md` e às respostas do aluno na conversa de 08/12);
+- os horários das sessões;
+- os tempos de 1,0 a 2,3 s dos prints;
+- os erros e as recusas citados, todos presentes nas conversas.

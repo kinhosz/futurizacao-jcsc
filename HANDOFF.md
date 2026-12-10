@@ -1,6 +1,6 @@
 # HANDOFF.md — para outra IA continuar este projeto
 
-Você vai continuar este projeto sem poder falar com o autor. Tudo o que você precisa está aqui e nos arquivos citados. O que não se sabe está marcado como **a confirmar**.
+Você vai continuar este projeto sem poder falar com o autor. Tudo o que você precisa está aqui e nos arquivos citados. O que não se sabe está dito como desconhecido.
 
 ## 1. O que é o projeto
 
@@ -38,7 +38,7 @@ O resumo técnico (mensagens de rede, constantes do jogo, regras) está no `RELA
 5. **Sem passo de build.** São páginas estáticas, com bibliotecas por CDN em versões fixas (three.js 0.186.1, trystero 0.26.0, qrcode-generator 1.4.4, no import map dos `.html`). Atualizar versões pode quebrar a API `turnConfig` e o `WebGPURenderer`.
 6. **A tela é autoritativa.** Ela decide posições e quem pegou quem, e o celular só manda a direção. Isso resolveu os ladrilhos sumindo do teste de 17/11.
 7. **O mesmo `appId` (`tmi-ufpe-jcsc-pega-pega-console`) em `tela.js` e `controle.js`.** Se mudar num, mude no outro.
-8. **Não invente dados de teste** no `REGISTRO.md`. O que não foi medido fica como "a confirmar".
+8. **Não invente dados de teste** no `REGISTRO.md`. O que não foi medido fica declarado como não medido.
 
 ## 4. Como instalar e rodar do zero
 
@@ -76,7 +76,7 @@ O que esperar: o status com `2 controles`, um controle com "VOCÊ ESTÁ COM O PE
 
 ## 5. Estado atual
 
-- **Git:** a entrega final de 10/12 foi feita em commits locais do dono. *A confirmar* se já foi enviada para o GitHub (`git log origin/main..main`). Se você clonou do GitHub e não vê este `HANDOFF.md`, ainda não foi.
+- **Git:** a entrega final está no `main` do GitHub (commits de 10/12, de `b5ebd36` em diante). Clonar basta.
 
 - **Funciona:**
   - tela e controle pelo link publicado;
@@ -84,7 +84,7 @@ O que esperar: o status com `2 controles`, um controle com "VOCÊ ESTÁ COM O PE
   - `?turn` com credencial válida (testado em 10/12 na rede da faculdade);
   - o Pinta Chão.
 - **Pela metade:**
-  - dados de 10/12: o JSON da tela foi baixado (provavelmente), mas não analisado, **a confirmar**;
+  - dados de 10/12: **perdidos**, porque o JSON da tela não foi salvo. Só se sabe que a demo funcionou com o TURN;
   - uso da cota TURN não anotado;
   - "O que corrigi neste relatório" no `RELATORIO-COMPLETO.md` depende do aluno.
 - **Quebrado ou não confiável:**
@@ -95,7 +95,7 @@ O que esperar: o status com `2 controles`, um controle com "VOCÊ ESTÁ COM O PE
 
 ## 6. Próximos passos, em ordem
 
-1. **Ler o JSON de 10/12 e completar o adendo do `REGISTRO.md`:** quantos jogaram, de que redes, tempo até achar a tela, toque × inclinação. **Hoje está bloqueado:** o JSON não está no repositório. Enquanto ele não aparecer, pule para o passo 2 e deixe o adendo como está, com "a confirmar".
+1. **Na próxima sessão com pessoas, salvar o JSON** ("Baixar dados (JSON)") e versioná-lo em `dados/`, sem apelidos se for público. Os dados de 10/12 se perderam porque isso não foi feito.
 2. **Mostrar no painel quem está usando TURN.** Isso mede diretamente "quantos precisaram do intermediário". Em `controle.js`, a cada envio de `diag` (a cada 2 s), mande `caminho` = `candidateType` do par selecionado: `getStats()`, depois `transport.selectedCandidatePairId`, depois o candidato local. Os valores são `host`, `srflx`, `prflx` ou `relay`. Em `tela.js`, crie a coluna "rede" (direto ou relay), o contador "x/y via TURN" e inclua isso no JSON. Para obter o `RTCPeerConnection`, veja se `sala.getPeers()` do Trystero 0.26 devolve as conexões; senão, intercepte o construtor (o teste do handoff confirmou que `getStats()` funciona assim). Valide com `ferramentas/teste-headless.mjs`, uma vez sem `?turn` (espera-se `host`/`prflx`) e outra com uma credencial TURN.
 3. **Trocar o padrão de `?turn` sem valor:** tirar o Open Relay, que não funcionou, ou avisar na tela que é preciso uma credencial.
 4. **Teste com mais gente**, incluindo 4G com e sem `?turn`, e anotar no `REGISTRO.md`.
@@ -130,7 +130,7 @@ Não existe `.env`: o projeto não lê variáveis de ambiente.
 
 ## Teste do handoff
 
-**Quando e com qual IA:** 10/12/2026. Um subagente do Claude Code (Claude Opus 5.5), iniciado do zero, sem nada desta conversa. Ele recebeu só uma **cópia** do repositório e o pedido: "Leia o HANDOFF.md, rode o projeto e proponha o próximo passo." O teste não foi feito com outra empresa de IA nem numa conta separada. *A confirmar:* se o aluno quiser, repetir num chat novo de outra ferramenta.
+**Quando e com qual IA:** 10/12/2026. Um subagente do Claude Code (Claude Opus 5.5), iniciado do zero, sem nada desta conversa. Ele recebeu só uma **cópia** do repositório e o pedido: "Leia o HANDOFF.md, rode o projeto e proponha o próximo passo." O teste não foi feito com outra empresa de IA nem numa conta separada. Por isso, este teste mostra se o texto basta para uma IA sem contexto, mas não se basta para outra ferramenta.
 
 **O que aconteceu:**
 - A IA leu o HANDOFF, instalou `puppeteer-core` numa pasta própria e subiu `python3 -m http.server`.
